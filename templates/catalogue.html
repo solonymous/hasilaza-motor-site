@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Catalogue - Hasilaza Motor SN{% endblock %}
+
+{% block content %}
+    <div class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <!-- Bannière avec la nouvelle affiche complète -->
+            <div class="bg-gradient-to-r from-hasilaza-blue to-blue-900 text-white p-8 rounded-lg shadow-xl mb-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">HASILAZA MOTOR SN</h2>
+                <p class="text-xl mb-6">La Puissance au Prix Imbattable – Boostez votre business dès aujourd'hui !</p>
+                <img src="{% static 'images/tricycle-affiche-bleu.jpg' %}" alt="Affiche Hasilaza Motor" class="mx-auto rounded-lg shadow-lg max-w-5xl w-full">
+            </div>
+
+            <h1 class="text-4xl md:text-5xl font-bold text-center text-hasilaza-blue mb-12">Notre Catalogue</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for tricycle in tricycles %}
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="{{ tricycle.image_principale.url }}" alt="{{ tricycle.nom }}" class="w-full h-72 object-contain bg-gray-100">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-hasilaza-blue">{{ tricycle.nom }}</h3>
+                        <p class="text-gray-700 mt-2">
+                            {{ tricycle.cc }}cc - {{ tricycle.refroidissement }} - Charge : {{ tricycle.charge }}
+                            {% if tricycle.benne_hydraulique %} - Benne hydraulique{% endif %}
+                        </p>
+                        <p class="text-3xl font-bold text-hasilaza-yellow mt-4">{{ tricycle.prix|floatformat:0 }} FCFA</p>
+                        <p class="text-gray-600 mt-2">{{ tricycle.description|truncatewords:20 }}</p>
+                        <a href="https://wa.me/221774895386?text=Je%20veux%20un%20devis%20pour%20{{ tricycle.nom }}" target="_blank" class="mt-6 inline-block bg-green-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-green-600">
+                            Demander devis WhatsApp
+                        </a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-span-full text-center text-gray-700 py-12">
+                    <p class="text-2xl font-bold">Aucun tricycle disponible pour le moment</p>
+                    <p class="mt-4">Ajoutez vos modèles dans l'admin ou contactez-nous pour un devis personnalisé !</p>
+                    <a href="/contact/" class="mt-6 inline-block bg-hasilaza-blue text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-blue-900">
+                        Contactez-nous
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

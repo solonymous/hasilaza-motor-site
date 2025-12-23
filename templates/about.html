@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}À propos - Hasilaza Motor SN{% endblock %}
+
+{% block content %}
+    <div class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-5xl font-bold text-center text-hasilaza-blue mb-12">Hasilaza Motor SN</h1>
+
+            <!-- Bloc principal avec image et description -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg leading-relaxed mb-6">
+                        Hasilaza est une entreprise commerciale spécialisée dans l'usinage de tricycles et la grande distribution. Excellant dans les prestations de service depuis quelques années, elle a attiré de nombreuses structures désireuses d'acquérir ses produits. La société et ses cadres dirigeants disposent d'une expérience solide et d'une grande compréhension des affaires.
+                    </p>
+                </div>
+                <div>
+                    <img src="{% static 'images/tricycle-bleu.jpg' %}" alt="Tricycle Hasilaza" class="rounded-lg shadow-lg w-full">
+                </div>
+            </div>
+
+            <!-- Vision, Mission, Objectifs -->
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                <div class="bg-hasilaza-blue text-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold mb-4">Vision</h2>
+                    <p>D'ici 2030, Hasilaza Motor vise à devenir le leader dans la vente de motos au Sénégal.</p>
+                    <p class="mt-4">À l'horizon 2035, nous aspirons à nous imposer comme la référence incontournable sur le marché africain en vente de motos et pièces détachées.</p>
+                </div>
+
+                <div class="bg-hasilaza-yellow text-gray-800 p-8 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold mb-4">Mission</h2>
+                    <p>Notre mission est de fournir à nos clients des motos performantes à des prix abordables, accompagnées d'un service après-vente et d'un savoir-faire technique.</p>
+                    <p class="mt-4">Nous offrons des solutions fiables et innovantes pour qu'ils puissent rouler en toute sécurité et sérénité.</p>
+                </div>
+
+                <div class="bg-white border border-hasilaza-blue p-8 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold mb-4 text-hasilaza-blue">Objectifs</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Proposer une gamme diversifiée de motos neuves et pièces détachées de qualité.</li>
+                        <li>Assurer la fiabilité de nos produits et un accompagnement technique d'excellence.</li>
+                        <li>Maintenir un service client exceptionnel pour renforcer les relations clients et développer notre communauté.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Valeurs -->
+            <div class="mt-16 text-center">
+                <h2 class="text-3xl font-bold text-hasilaza-blue mb-8">Nos Valeurs</h2>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-hasilaza-blue">Qualité</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-hasilaza-blue">Proximité</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-hasilaza-blue">Intégrité</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-hasilaza-blue">Engagement</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact - Hasilaza Motor SN{% endblock %}
+
+{% block content %}
+    <div class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-5xl font-bold text-center text-hasilaza-blue mb-12">Contactez Hasilaza Motor SN</h1>
+
+            <!-- Bannière avec image de l'affiche -->
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h2 class="text-3xl font-bold text-hasilaza-blue mb-6">Besoin d'un devis ou d'informations ?</h2>
+                    <p class="text-lg mb-6">Nous sommes à votre disposition pour un devis gratuit, des photos, ou une visite. Réponse rapide 24h/24 !</p>
+                    <p class="text-xl font-bold text-hasilaza-yellow">Adresse : Grand Dakar, 681 HLM2, CP: 11000</p>
+                </div>
+                <div>
+                    <img src="{% static 'images/logo.png' %}" alt="Tricycle Hasilaza bleu" class="rounded-lg shadow-lg w-full">
+                </div>
+            </div>
+
+            <!-- Coordonnées + WhatsApp -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-hasilaza-blue text-white p-8 rounded-lg shadow-lg text-center">
+                    <h3 class="text-2xl font-bold mb-4">WhatsApp</h3>
+                    <p class="text-xl mb-4">Cliquez pour discuter directement</p>
+                    <a href="https://wa.me/221774895386" target="_blank" class="inline-block bg-green-500 text-white font-bold py-4 px-10 rounded-lg shadow-lg hover:bg-green-600 text-lg">
+                        Ouvrir WhatsApp
+                    </a>
+                </div>
+
+                <div class="bg-hasilaza-yellow text-gray-800 p-8 rounded-lg shadow-lg text-center">
+                    <h3 class="text-2xl font-bold mb-4">Téléphone</h3>
+                    <p class="text-xl">+221 77 489 53 86</p>
+                    <p class="text-xl mt-4">+221 78 867 05 57</p>
+                </div>
+
+                <div class="bg-white border border-hasilaza-blue p-8 rounded-lg shadow-lg text-center">
+                    <h3 class="text-2xl font-bold mb-4 text-hasilaza-blue">Email</h3>
+                    <p class="text-xl">hasilaza22@gmail.com</p>
+                    <p class="text-lg mt-4">Envoyez-nous votre demande</p>
+                </div>
+            </div>
+
+            <!-- Formulaire simple -->
+            <div class="max-w-2xl mx-auto bg-gray-100 p-8 rounded-lg shadow-lg">
+                <h2 class="text-3xl font-bold text-center text-hasilaza-blue mb-8">Envoyez-nous un message</h2>
+                <form action="https://formspree.io/f/mwverjvg" method="POST">  <!-- Remplace par ton Formspree -->
+                    <div class="mb-6">
+                        <label for="name" class="block text-gray-700 mb-2">Votre Nom</label>
+                        <input type="text" id="name" name="name" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:border-hasilaza-blue" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="phone" class="block text-gray-700 mb-2">Téléphone</label>
+                        <input type="tel" id="phone" name="phone" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:border-hasilaza-blue" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="email" class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:border-hasilaza-blue" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-gray-700 mb-2">Votre Message</label>
+                        <textarea id="message" name="message" rows="5" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:border-hasilaza-blue" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-hasilaza-blue text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:bg-blue-900">
+                        Envoyer le message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

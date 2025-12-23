@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <!-- Bannière d'accueil choc (comme l'affiche) -->
+    <div class="relative bg-gradient-to-r from-hasilaza-blue to-blue-900 text-white py-24 md:py-32">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">HASILAZA MOTOR SN</h1>
+            <p class="text-2xl md:text-4xl mb-8">La Puissance au Prix Imbattable – Boostez votre business dès aujourd'hui !</p>
+            <div class="flex flex-col md:flex-row justify-center space-y-6 md:space-y-0 md:space-x-8">
+                <a href="/catalogue/" class="inline-block bg-hasilaza-yellow text-gray-900 font-bold py-4 px-10 rounded-lg shadow-lg hover:bg-yellow-500 text-xl">
+                    Voir le Catalogue
+                </a>
+                <a href="/contact/" class="inline-block bg-white text-hasilaza-blue font-bold py-4 px-10 rounded-lg shadow-lg hover:bg-gray-100 text-xl">
+                    Contactez-nous
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Description entreprise + image centrale -->
+    <div class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-hasilaza-blue mb-6">Bienvenue chez Hasilaza Motor SN</h2>
+                    <p class="text-lg leading-relaxed mb-6">
+                        Hasilaza est une entreprise commerciale spécialisée dans l'usinage de tricycles et la grande distribution. Excellant dans les prestations de service depuis quelques années, elle a attiré de nombreuses structures désireuses d'acquérir ses produits. La société et ses cadres dirigeants disposent d'une expérience solide et d'une grande compréhension des affaires.
+                    </p>
+                    <a href="/about/" class="text-hasilaza-yellow font-bold hover:underline">En savoir plus →</a>
+                </div>
+                <div>
+                    <img src="{% static 'images/tricycle-affiche-bleu.jpg' %}" alt="Tricycle Hasilaza bleu" class="rounded-lg shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vision, Mission, Valeurs en blocs -->
+    <div class="py-16 bg-gradient-to-r from-blue-50 to-blue-100">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-hasilaza-blue text-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4">VISION</h3>
+                    <p>D'ici 2030, Hasilaza Motor vise à devenir le leader dans la vente de motos au Sénégal. À l'horizon 2035, nous aspirons à nous imposer comme la référence incontournable sur le marché africain.</p>
+                </div>
+                <div class="bg-hasilaza-yellow text-gray-800 p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4">MISSION</h3>
+                    <p>Notre mission est de fournir à nos clients des motos performantes à des prix abordables, accompagnées d'un service après-vente et d'un savoir-faire technique.</p>
+                </div>
+                <div class="bg-white border border-hasilaza-blue p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-hasilaza-blue">NOS VALEURS</h3>
+                    <p>Qualité - Proximité - Intégrité - Engagement</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA final -->
+    <div class="py-16 bg-hasilaza-blue text-white text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Prêt à booster votre business ?</h2>
+        <p class="text-xl mb-8">Découvrez notre gamme de tricycles et motos performantes dès maintenant !</p>
+        <a href="/catalogue/" class="inline-block bg-hasilaza-yellow text-gray-900 font-bold py-4 px-10 rounded-lg shadow-lg hover:bg-yellow-500 text-xl">
+            Voir le Catalogue
+        </a>
+    </div>
+{% endblock %}

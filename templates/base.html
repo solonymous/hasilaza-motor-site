@@ -1,0 +1,109 @@
+{% load static %}
+{% load django_htmx %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hasilaza Motor SN - Tricycles Dakar{% endblock %}</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hasilaza-blue': '#0e3a8a',
+                        'hasilaza-yellow': '#fbbf24',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-blue-100 text-gray-800">
+    <!-- Header fixe avec accroche -->
+    <header class="bg-hasilaza-blue text-white shadow-xl fixed top-0 w-full z-50">
+        <div class="container mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="{% static 'images/logo.png' %}" alt="Hasilaza" class="h-16">
+                <div>
+                    <h1 class="text-2xl font-bold">Hasilaza Motor SN</h1>
+                    <p class="text-hasilaza-yellow text-sm font-semibold">La Puissance au Prix Imbattable – Boostez votre business dès aujourd'hui !</p>
+                </div>
+            </div>
+            <nav class="mt-4 md:mt-0 space-x-6 text-lg">
+                <a href="/" class="hover:text-hasilaza-yellow">Accueil</a>
+                <a href="/catalogue/" class="hover:text-hasilaza-yellow">Catalogue</a>
+                <a href="/contact/" class="hover:text-hasilaza-yellow">Contact</a>
+                <a href="/about/" class="hover:text-hasilaza-yellow">À propos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="pt-28 pb-12 container mx-auto px-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- WhatsApp flottant -->
+    <a href="https://wa.me/221774895386" target="_blank" class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white rounded-full p-5 shadow-2xl z-50 flex items-center">
+        <span class="text-3xl">💬</span>
+    </a>
+
+   <!-- Footer -->
+<footer class="bg-hasilaza-blue text-white py-12">
+    <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8">
+            <!-- Logo + Description + Drapeau Sénégal -->
+            <div class="flex flex-col items-center md:items-start">
+                <img src="{% static 'images/logo.png' %}" alt="Hasilaza Logo" class="h-16 mb-100">
+                <p class="text-sm mb-17 text-center md:text-left">
+                    Hasilaza Motor SN – La Puissance au Prix Imbattable.  
+                    Spécialiste en tricycles et motos neuves avec service après-vente d'excellence.
+                </p>
+            </div>
+
+            <!-- Liens rapides + Photo Diomaye + Xi Jinping -->
+            <div class="flex flex-col items-center">
+                <h3 class="text-lg font-bold mb-6">Liens rapides</h3>
+                <ul class="space-y-2 text-sm mb-12">
+                    <li><a href="/" class="hover:text-hasilaza-yellow">Accueil</a></li>
+                    <li><a href="/catalogue/" class="hover:text-hasilaza-yellow">Catalogue</a></li>
+                    <li><a href="/about/" class="hover:text-hasilaza-yellow">À propos</a></li>
+                    <li><a href="/contact/" class="hover:text-hasilaza-yellow">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Coordonnées + Drapeau Chine (à droite) -->
+            <div class="flex flex-col left md:items-start">
+                <h3 class="text-lg font-bold mb-6">Contactez-nous</h3>
+                <ul class="space-y-2 text-sm mb-12">
+                    <li>📍 Grand Dakar, 681 HLM2, CP: 11000</li>
+                    <li>📧 Email : hasilaza22@gmail.com</li>
+                    <li>📞 Tél : +221 77 489 53 86</li>
+                    <li>📞 Tél : +221 78 867 05 57</li>
+                    <li>💬 <a href="https://wa.me/221774895386" class="hover:text-hasilaza-yellow">WhatsApp</a></li>
+                </ul>
+            </div>
+
+            <!-- Images horizontales espacées (Sénégal - Diomaye/Xi - Chine) -->
+            <div class="md:col-span-8">
+                <div class="flex flex-row gap-8 justify-center mb-8 flex-wrap">
+                    <img src="{% static 'images/senegal_footer.png' %}" alt="Drapeau Sénégal" class="rounded-lg shadow-lg w-80 max-w-sm max-h-48 object-cover">
+                    <img src="{% static 'images/diomaye-xi.jpg' %}" alt="Diomaye et Xi Jinping" class="rounded-lg shadow-lg w-80 max-w-sm max-h-48 object-cover">
+                    <img src="{% static 'images/chine_footer.png' %}" alt="Drapeau Chine" class="rounded-lg shadow-lg w-80 max-w-sm max-h-48 object-cover">
+                </div>
+            </div>
+
+            <!-- Copyright + Affiche complète en bas -->
+            <div class="md:col-span-4 text-center mt-8 border-t border-blue-700 pt-6">
+                <p class="text-sm">&copy; 2022 Hasilaza Motor SN. Tous droits réservés.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+{% django_htmx_script %}
+</body>
+</html>
